@@ -1,0 +1,19 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+{% if recipe.image %}
+<img src="{{ recipe.image.url }}" width="300" style="border-radius:10px;">
+<br><br>
+{% endif %}
+
+<h2>{{ recipe.title }}</h2>
+
+<p><strong>Created by:</strong> {{ recipe.created_by.username }}</p>
+
+<h3>Ingredients</h3>
+<p>{{ recipe.ingredients }}</p>
+
+<h3>Steps</h3>
+<p>{{ recipe.steps }}</p>
+
+<a class="view-btn" href="/">Back</a>

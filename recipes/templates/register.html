@@ -1,0 +1,33 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+<header class="site-header">
+    <h1>MealMate</h1>
+    <p>Your personal recipe keeper</p>
+</header>
+
+<div class="login-container">
+    <div class="login-box">
+        <h2>Create Account</h2>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Username:</label>
+            <input name="username" required>
+
+            <label>Password:</label>
+            <input type="password" name="password" required>
+
+            <button class="add-btn" type="submit">Register</button>
+        </form>
+
+        <br>
+        <a class="log" href="/login/">Already have an account?</a><br><br>
+        <a class="add-btn" href="/">Back</a>
+    </div>
+</div>

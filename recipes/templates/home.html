@@ -1,0 +1,59 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+<header class="site-header">
+    <div class="login-regis">
+    {% if user.is_authenticated %}
+    <p>
+        Welcome, <strong>{{ user.username }}</strong> |
+        <a href="/logout/" class="log">Logout</a>
+    </p>
+{% else %}
+    <a href="/login/" class="log">Login</a> |
+    <a href="/register/" class="log">Register</a>
+{% endif %}
+    </div>
+    <h1>MealMate</h1>
+    <p>Your personal recipe keeper</p>
+    <br>
+    <h3>Meal Types</h3>
+</header>
+
+
+<div class="meal-type-nav">
+    <a href="/" class="meal-type-link all-link">All</a>
+    {% for m in meal_types %}
+        | <a href="/meal/{{ m.id }}/" class="meal-link">{{ m.name }}</a>
+    {% endfor %}
+</div>
+
+
+{% if r.meal_type %}
+    <p><strong>Meal Type:</strong> {{ r.meal_type.name }}</p>
+{% endif %}
+
+<div class="card-container">
+    {% for r in recipes %}
+        <div class="card">
+            {% if r.image %}
+        <img src="{{ r.image.url }}" width="100" style="border-radius:10px;"><br><br>
+             {% endif %}
+
+            <h3>{{ r.title }}</h3>
+            <p class="desc">{{ r.description }}</p>
+            <a class="view-btn" href="/recipe/{{ r.id }}/">View Recipe</a>
+        </div>
+    {% empty %}
+        <p>No recipes yet.</p>
+    {% endfor %}
+</div>
+
+<h6>You want to add your meal Recipe?</h6>
+
+{% if user.is_authenticated %}
+
+<a class="add-bt" href="/add/">Add Recipe</a>
+{% else %}
+    <a href="/login/" class="log">Login</a> |
+    <a href="/register/" class="log">Register</a>
+{% endif %}

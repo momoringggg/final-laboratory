@@ -1,0 +1,47 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+<header class="site-header">
+    <h1>MealMate</h1>
+    <p>Your personal recipe keeper</p>
+</header>
+<br>
+<h2 class="header">Add Recipe</h2>
+
+<div class="form-container">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-banner">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <label>Title:</label>
+        <input name="title" required>
+
+        <label>Description (Short):</label>
+        <input name="description" maxlength="255" required>
+
+        <label>Ingredients:</label>
+        <textarea name="ingredients" required></textarea>
+
+        <label>Steps:</label>
+        <textarea name="steps" required></textarea>
+
+        <label>Meal Image:</label>
+        <input type="file" name="image">
+
+        <label>Meal Type:</label>
+        <select name="meal_type">
+            <option value="">-- Select Meal Type --</option>
+            {% for m in meal_types %}
+                <option value="{{ m.id }}">{{ m.name }}</option>
+            {% endfor %}
+        </select>
+
+        <button class="add-btn" type="submit">Save</button>
+        <a class="add-btn back-btn" href="/">Back</a>
+    </form>
+</div>
